@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>和义美作官网优化版</title>
+  <meta name="description" content="和义美作官网橙色主题优化预览">
+  <link rel="icon" href="assets/heyi-products/logo-avatar.png">
+  <link rel="apple-touch-icon" href="assets/heyi-products/logo-avatar.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --orange: #ff6b1a;
+      --orange-deep: #b63f00;
+      --orange-soft: #fff0e6;
+      --gold: #ffb357;
+      --ink: #17120e;
+      --ink-soft: #3f3028;
+      --muted: #74665e;
+      --line: #eadbd0;
+      --paper: #fff8f2;
+      --white: #ffffff;
+      --stone: #f6ede6;
+      --shadow: 0 24px 70px rgba(39, 24, 12, .12);
+      --shadow-soft: 0 14px 40px rgba(39, 24, 12, .08);
+      --radius: 8px;
+      --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font);
+      background: var(--paper);
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.modal-open { overflow: hidden; }
+    body::selection { background: rgba(232, 106, 34, .22); }
+    a { color: inherit; text-decoration: none; }
+    img {
+      display: block;
+      max-width: 100%;
+      image-rendering: auto;
+      backface-visibility: hidden;
+    }
+    button, input, textarea { font: inherit; }
+
+    .nav {
+      position: fixed;
+      z-index: 20;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 32px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 14px 12px 18px;
+      border: 1px solid rgba(255, 255, 255, .48);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 245, .78);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 40px rgba(31, 20, 12, .12);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 107, 26, .22);
+      border-radius: 8px;
+      background: var(--orange);
+      box-shadow: 0 8px 20px rgba(39, 24, 12, .08);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: rgba(21, 18, 15, .72);
+      font-size: 14px;
+      font-weight: 620;
+    }
+    .nav-links a {
+      padding: 9px 12px;
+      border-radius: 999px;
+      transition: color .18s ease, background .18s ease;
+    }
+    .nav-links a:hover {
+      color: var(--orange-deep);
+      background: rgba(232, 106, 34, .1);
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--orange);
+      font-size: 14px;
+      font-weight: 720;
+      box-shadow: 0 10px 26px rgba(232, 106, 34, .26);
+    }
+
+    .hero {
+      min-height: 92vh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: #16110d;
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 58%;
+      filter: saturate(1.02) contrast(1.06);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(18, 12, 8, .12) 0%, rgba(18, 12, 8, .44) 48%, rgba(18, 12, 8, .8) 100%),
+        linear-gradient(180deg, rgba(18, 12, 8, .12) 0%, rgba(18, 12, 8, .16) 56%, rgba(255, 248, 242, .98) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 150px 0 86px;
+      color: #fff;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .hero-content {
+      width: min(760px, 100%);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: rgba(255,255,255,.8);
+      font-size: 13px;
+      font-weight: 720;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+    }
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(48px, 8vw, 106px);
+      line-height: .95;
+      font-weight: 820;
+      letter-spacing: 0;
+    }
+    .hero-copy {
+      max-width: 650px;
+      margin: 26px 0 0;
+      color: rgba(255,255,255,.82);
+      font-size: clamp(16px, 1.6vw, 20px);
+      line-height: 1.85;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 740;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary {
+      color: #fff;
+      background: var(--orange);
+      box-shadow: 0 18px 38px rgba(232, 106, 34, .28);
+    }
+    .button-secondary {
+      color: #fff;
+      border-color: rgba(255,255,255,.32);
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .section {
+      padding: 104px 0;
+    }
+    .section.alt {
+      background: var(--stone);
+    }
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .72fr) minmax(280px, .48fr);
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--orange-deep);
+      font-size: 13px;
+      font-weight: 780;
+    }
+    h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(32px, 4.4vw, 58px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .intro-image {
+      min-height: 460px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .intro-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat {
+      min-height: 150px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+    .stat strong {
+      display: block;
+      color: var(--orange);
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1;
+      font-weight: 820;
+    }
+    .stat span {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .product-categories {
+      display: grid;
+      gap: 54px;
+    }
+    .category-block {
+      display: grid;
+      gap: 22px;
+    }
+    .category-top {
+      display: block;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(182, 63, 0, .18);
+    }
+    .category-top h3 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.12;
+    }
+    .category-copy {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      outline: 0;
+      cursor: pointer;
+    }
+    .product-card:hover,
+    .product-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(255, 107, 26, .42);
+      box-shadow: 0 20px 52px rgba(39, 24, 12, .14);
+    }
+    .product-card figure {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      margin: 0;
+      overflow: hidden;
+      background: #ddd;
+    }
+    .product-card figure > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .5s ease;
+    }
+    .product-card:hover img { transform: scale(1.04); }
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      color: var(--orange-deep);
+      font-size: 13px;
+      font-weight: 780;
+    }
+    .product-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--orange);
+      white-space: nowrap;
+    }
+    .tag {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(21, 18, 15, .72);
+      font-size: 12px;
+      font-weight: 720;
+      backdrop-filter: blur(8px);
+    }
+    .product-body {
+      padding: 18px;
+    }
+    .product-body h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    .product-body p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .product-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(20, 13, 8, .68);
+      backdrop-filter: blur(12px);
+    }
+    .product-modal.is-open { display: flex; }
+    .modal-panel {
+      width: min(1080px, 100%);
+      max-height: min(86vh, 820px);
+      display: grid;
+      grid-template-columns: minmax(0, .72fr) minmax(300px, .38fr);
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, .28);
+    }
+    .modal-gallery {
+      position: relative;
+      min-height: 620px;
+      background: var(--stone);
+    }
+    .modal-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .modal-arrow,
+    .modal-close {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .88);
+      box-shadow: 0 12px 28px rgba(31, 20, 12, .14);
+      cursor: pointer;
+    }
+    .modal-close {
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      font-size: 24px;
+      line-height: 1;
+      z-index: 2;
+    }
+    .modal-arrow {
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translateY(-50%);
+      font-size: 28px;
+    }
+    .modal-prev { left: 16px; }
+    .modal-next { right: 16px; }
+    .modal-info {
+      display: grid;
+      align-content: space-between;
+      gap: 24px;
+      padding: 28px;
+      overflow: auto;
+    }
+    .modal-kicker {
+      margin: 0 0 10px;
+      color: var(--orange-deep);
+      font-size: 13px;
+      font-weight: 780;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.1;
+    }
+    .modal-desc {
+      margin: 16px 0 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .modal-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .modal-thumb {
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--stone);
+      cursor: pointer;
+    }
+    .modal-thumb.is-active {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 107, 26, .16);
+    }
+    .modal-thumb img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+    .modal-actions {
+      display: grid;
+      gap: 10px;
+    }
+    .modal-actions .button {
+      width: 100%;
+    }
+
+    .culture {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .culture-item {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow-soft);
+    }
+    .culture-item .num {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .culture-item h3 {
+      margin: 42px 0 12px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    .culture-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+    }
+    .gallery-main,
+    .gallery-side {
+      display: grid;
+      gap: 16px;
+    }
+    .gallery-main figure,
+    .gallery-side figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #ddd;
+      box-shadow: var(--shadow-soft);
+    }
+    .gallery-main figure { min-height: 580px; }
+    .gallery-side figure { min-height: 282px; }
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .contact {
+      padding: 88px 0;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(255, 186, 100, .18), transparent 34%),
+        linear-gradient(180deg, #b84a18, #7f2f11);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(320px, .55fr);
+      gap: 52px;
+      align-items: start;
+    }
+    .contact h2 { color: #fff; }
+    .contact .lead { color: rgba(255,255,255,.78); }
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 34px;
+      color: rgba(255,255,255,.86);
+    }
+    .contact-list span {
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,.18);
+    }
+    .form {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 28px 70px rgba(31, 13, 4, .22);
+    }
+    .form input,
+    .form textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 8px;
+      background: rgba(255,255,255,.94);
+      color: var(--ink);
+      padding: 14px 15px;
+      outline: 0;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .form input:focus,
+    .form textarea:focus {
+      border-color: rgba(255, 107, 26, .68);
+      box-shadow: 0 0 0 4px rgba(255, 107, 26, .16);
+    }
+    .form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .form button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--orange-deep);
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .footer {
+      padding: 28px 0;
+      color: var(--muted);
+      background: #fff;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .nav { top: 10px; width: min(100% - 20px, 760px); }
+      .nav-links { display: none; }
+      .hero { min-height: 86vh; }
+      .hero::after {
+        background:
+          linear-gradient(180deg, rgba(18, 12, 8, .18) 0%, rgba(18, 12, 8, .58) 46%, rgba(18, 12, 8, .82) 100%),
+          linear-gradient(180deg, rgba(18, 12, 8, .06) 0%, rgba(255, 248, 242, .98) 100%);
+      }
+      .hero-inner { justify-content: flex-start; }
+      .section { padding: 76px 0; }
+      .section-head,
+      .category-top,
+      .intro-grid,
+      .contact-grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      .category-top {
+        display: grid;
+        gap: 10px;
+      }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .culture { grid-template-columns: 1fr; }
+      .gallery-main figure,
+      .gallery-side figure { min-height: 320px; }
+      .modal-panel {
+        max-height: 90vh;
+        grid-template-columns: 1fr;
+      }
+      .modal-gallery { min-height: 48vh; }
+      .modal-info { padding: 22px; }
+    }
+
+    @media (max-width: 560px) {
+      .nav { padding: 10px; }
+      .brand { font-size: 14px; }
+      .nav-cta { display: none; }
+      .hero-inner,
+      .container { width: min(100% - 28px, 1180px); }
+      .hero-inner { padding-bottom: 68px; }
+      .hero-actions { display: grid; }
+      .button { width: 100%; }
+      .stats,
+      .product-grid { grid-template-columns: 1fr; }
+      .product-categories { gap: 42px; }
+      .intro-image { min-height: 320px; }
+      .product-modal { padding: 12px; }
+      .modal-gallery { min-height: 42vh; }
+      .modal-arrow {
+        width: 38px;
+        height: 38px;
+      }
+      .modal-thumbs { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="和义美作首页">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/heyi-products/logo-avatar.png" alt=""></span>
+      <span>和义美作</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#top">首页</a>
+      <a href="#products">订购产品</a>
+      <a href="#about">关于我们</a>
+      <a href="#culture">企业文化</a>
+      <a href="#honor">荣誉证书</a>
+      <a href="#contact">联系方式</a>
+    </nav>
+    <a class="nav-cta" href="#contact">订购咨询</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/heyi-products/seasonal-festival-full.jpg" alt="">
+      </div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow">HE YI MEI ZUO</p>
+          <h1>让手作之美，拥有被看见的力量。</h1>
+          <p class="hero-copy">和义美作以手工艺与定制美学为核心，将产品、品牌视觉与社会价值连接起来。点击心仪商品，即可进入订购咨询。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#products">查看可订购产品</a>
+            <a class="button button-secondary" href="#about">了解品牌</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">ABOUT HEYI</p>
+            <h2>以平等协作，重塑手工艺的商业价值。</h2>
+          </div>
+          <p class="lead">一根细铁丝，一张彩丝网，在一双双足够坚韧的手中，缠绕、塑形、绽放成永不凋零的丝网花。我们看见每一位创作者的才华与努力，让他们以手工艺人的身份，用作品赢得尊重。</p>
+        </div>
+        <div class="intro-grid">
+          <div class="intro-image">
+            <img src="assets/heyi-products/about-table-scene.jpg" alt="和义美作产品场景展示">
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>2026</strong><span>和义美作成立于2026年</span></div>
+            <div class="stat"><strong>2000万</strong><span>集团公司注册资金</span></div>
+            <div class="stat"><strong>200+</strong><span>在职员工与合作伙伴</span></div>
+            <div class="stat"><strong>44项</strong><span>累计获得国家专利</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">PRODUCTS</p>
+            <h2>丝网花产品系列。</h2>
+          </div>
+          <p class="lead">基础款、季节限定款与定制款分区呈现。点击商品可查看更多细节图片，并进入订购咨询。</p>
+        </div>
+        <div class="product-categories">
+          <section class="category-block" aria-labelledby="basic-products">
+            <div class="category-top">
+              <h3 id="basic-products">基础款</h3>
+            </div>
+            <div class="product-grid">
+              <button class="product-card product-open" type="button" data-product="basic-1">
+                <figure>
+                  <span class="tag">基础款</span>
+                  <img src="assets/heyi-products/basic-1-box.jpg" alt="向日葵展示盒">
+                </figure>
+                <div class="product-body">
+                  <h3>向日葵展示盒</h3>
+                  <p>明亮温暖的向日葵主题，适合桌面陈列、礼盒赠品与品牌活动纪念。</p>
+                  <div class="product-meta"><span>展示盒系列</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+              <button class="product-card product-open" type="button" data-product="basic-2">
+                <figure>
+                  <span class="tag">基础款</span>
+                  <img src="assets/heyi-products/basic-2-box.jpg" alt="郁金香展示盒">
+                </figure>
+                <div class="product-body">
+                  <h3>郁金香展示盒</h3>
+                  <p>柔和花束与透明展示盒组合，适合礼赠、家居陈列和企业伴手礼。</p>
+                  <div class="product-meta"><span>展示盒系列</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+              <button class="product-card product-open" type="button" data-product="basic-3">
+                <figure>
+                  <span class="tag">基础款</span>
+                  <img src="assets/heyi-products/basic-3-box.jpg" alt="雏菊展示盒">
+                </figure>
+                <div class="product-body">
+                  <h3>雏菊展示盒</h3>
+                  <p>清爽轻盈的雏菊造型，画面干净，适合长期陈列和常规礼赠。</p>
+                  <div class="product-meta"><span>展示盒系列</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+              <button class="product-card product-open" type="button" data-product="basic-4">
+                <figure>
+                  <span class="tag">基础款</span>
+                  <img src="assets/heyi-products/basic-4-box.jpg" alt="红花展示盒">
+                </figure>
+                <div class="product-body">
+                  <h3>红花展示盒</h3>
+                  <p>色彩醒目的红花款式，适合节庆陈列、礼盒组合和视觉主推款。</p>
+                  <div class="product-meta"><span>展示盒系列</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+              <button class="product-card product-open" type="button" data-product="basic-5">
+                <figure>
+                  <span class="tag">基础款</span>
+                  <img src="assets/heyi-products/basic-5-box.jpg" alt="白色铃兰展示盒">
+                </figure>
+                <div class="product-body">
+                  <h3>白色铃兰展示盒</h3>
+                  <p>白绿配色清雅，适合婚礼伴手礼、桌面陈列和温柔系礼赠。</p>
+                  <div class="product-meta"><span>展示盒系列</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <section class="category-block" aria-labelledby="seasonal-products">
+            <div class="category-top">
+              <h3 id="seasonal-products">季节限定款</h3>
+            </div>
+            <div class="product-grid">
+              <button class="product-card product-open" type="button" data-product="seasonal-lantern">
+                <figure>
+                  <span class="tag">元宵限定</span>
+                  <img src="assets/heyi-products/product-seasonal-lantern.jpg" alt="元宵灯会展示盒">
+                </figure>
+                <div class="product-body">
+                  <h3>元宵灯会展示盒</h3>
+                  <p>灯彩意象与花艺组合，适合节庆橱窗、企业福利和城市文化礼品。</p>
+                  <div class="product-meta"><span>节令礼赠</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+              <button class="product-card product-open" type="button" data-product="seasonal-qixi">
+                <figure>
+                  <span class="tag">七夕限定</span>
+                  <img src="assets/heyi-products/seasonal-qixi-box.jpg" alt="七夕花枝礼盒">
+                </figure>
+                <div class="product-body">
+                  <h3>七夕花枝礼盒</h3>
+                  <p>以花枝与柔和色彩表达浪漫心意，适合节日礼赠和门店陈列。</p>
+                  <div class="product-meta"><span>节令礼赠</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+              <button class="product-card product-open" type="button" data-product="seasonal-dragon">
+                <figure>
+                  <span class="tag">端午限定</span>
+                  <img src="assets/heyi-products/product-seasonal-dragon.jpg" alt="端午艾草展示盒">
+                </figure>
+                <div class="product-body">
+                  <h3>端午艾草展示盒</h3>
+                  <p>以清新的绿色系表达节令祝福，可作为桌面摆件、礼盒和活动陈列。</p>
+                  <div class="product-meta"><span>节令礼赠</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+              <button class="product-card product-open" type="button" data-product="seasonal-moon">
+                <figure>
+                  <span class="tag">中秋限定</span>
+                  <img src="assets/heyi-products/product-seasonal-moon.jpg" alt="中秋团圆展示盒">
+                </figure>
+                <div class="product-body">
+                  <h3>中秋团圆展示盒</h3>
+                  <p>月色、灯火与团圆意象结合，适合中秋礼赠和品牌节日套装。</p>
+                  <div class="product-meta"><span>节令礼赠</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <section class="category-block" aria-labelledby="custom-products">
+            <div class="category-top">
+              <h3 id="custom-products">定制款</h3>
+            </div>
+            <div class="product-grid">
+              <button class="product-card product-open" type="button" data-product="custom-festival">
+                <figure>
+                  <span class="tag">主题定制</span>
+                  <img src="assets/heyi-products/seasonal-festival-full.jpg" alt="节日限定组合">
+                </figure>
+                <div class="product-body">
+                  <h3>节日限定组合</h3>
+                  <p>可根据活动主题组合胸针、花束、展示盒等产品，形成完整礼赠方案。</p>
+                  <div class="product-meta"><span>组合方案</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+              <button class="product-card product-open" type="button" data-product="custom-display">
+                <figure>
+                  <span class="tag">空间陈列</span>
+                  <img src="assets/heyi-products/basic-flower-cloud-full.jpg" alt="花团陈列组合">
+                </figure>
+                <div class="product-body">
+                  <h3>花团陈列组合</h3>
+                  <p>适合展台、橱窗、空间装饰和品牌活动，画面饱满且具视觉记忆点。</p>
+                  <div class="product-meta"><span>陈列定制</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+              <button class="product-card product-open" type="button" data-product="custom-gift">
+                <figure>
+                  <span class="tag">礼赠定制</span>
+                  <img src="assets/heyi-products/basic-family-full.jpg" alt="企事业礼赠套装">
+                </figure>
+                <div class="product-body">
+                  <h3>企事业礼赠套装</h3>
+                  <p>可根据预算与用途定制包装、主题色和产品组合，适合批量采购。</p>
+                  <div class="product-meta"><span>批量采购</span><span class="product-cta">查看款式</span></div>
+                </div>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="culture">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">CULTURE</p>
+            <h2>不贩卖悲情，只呈现专业与尊重。</h2>
+          </div>
+          <p class="lead">在工作坊里，没有帮扶者与被帮扶者的区别，只有伙伴与同行者。品牌用更现代的方式，让公益、商业和审美彼此成就。</p>
+        </div>
+        <div class="culture">
+          <article class="culture-item">
+            <span class="num">01</span>
+            <h3>平等合作</h3>
+            <p>以市场化合作代替单向施予，让创作者凭借技能获得合理回报。</p>
+          </article>
+          <article class="culture-item">
+            <span class="num">02</span>
+            <h3>精致工艺</h3>
+            <p>从材料、结构到包装呈现，建立统一标准，提升产品的品牌质感。</p>
+          </article>
+          <article class="culture-item">
+            <span class="num">03</span>
+            <h3>可持续价值</h3>
+            <p>让手作不止停留在展示层面，而是进入消费场景与长期渠道。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="honor">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">VISUAL SYSTEM</p>
+            <h2>真实产品进入页面，品牌记忆更鲜明。</h2>
+          </div>
+          <p class="lead">以真实产品、陈列场景与节令组合构成作品墙，呈现基础款、季节限定款与定制款的完整质感。</p>
+        </div>
+        <div class="gallery">
+          <div class="gallery-main">
+            <figure><img src="assets/heyi-products/seasonal-collection-full.jpg" alt="季节限定产品集合展示"></figure>
+          </div>
+          <div class="gallery-side">
+            <figure><img src="assets/heyi-products/gallery-window-scene.jpg" alt="基础款产品窗边场景"></figure>
+            <figure><img src="assets/heyi-products/seasonal-display-full.jpg" alt="节日限定展示盒组合"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="kicker" style="color:#ffd7ae;">CONTACT</p>
+          <h2>选择心仪商品后，在这里完成订购咨询。</h2>
+          <p class="lead">咨询热线：0574-88491616。点击商品后会自动带入商品名称，我们会根据款式、数量、预算和交付周期，协助确认购买方案。</p>
+          <div class="contact-list">
+            <span>订购分类：基础款、季节限定款、定制款与组合款</span>
+            <span>适用场景：个人购买、活动礼赠、空间陈列、批量采购</span>
+            <span>服务流程：商品确认、数量沟通、打样制作、批量交付</span>
+          </div>
+        </div>
+        <form class="form">
+          <input type="text" placeholder="您的称呼">
+          <input type="tel" placeholder="联系电话">
+          <textarea id="order-message" placeholder="请简要描述您想订购的商品、数量和使用场景"></textarea>
+          <button type="button">提交订购咨询</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>蜀ICP备2023038192号-1</span>
+      <span>Copyright © 2025 和义美作</span>
+      <span>技术支持：Creght</span>
+    </div>
+  </footer>
+  <div class="product-modal" id="product-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-gallery">
+        <button class="modal-close" type="button" aria-label="关闭">×</button>
+        <button class="modal-arrow modal-prev" type="button" aria-label="上一张">‹</button>
+        <img id="modal-image" src="assets/heyi-products/logo-avatar.png" alt="">
+        <button class="modal-arrow modal-next" type="button" aria-label="下一张">›</button>
+      </div>
+      <div class="modal-info">
+        <div>
+          <p class="modal-kicker" id="modal-kicker"></p>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <p class="modal-desc" id="modal-desc"></p>
+          <div class="modal-thumbs" id="modal-thumbs"></div>
+        </div>
+        <div class="modal-actions">
+          <a class="button button-primary" id="modal-order" href="#contact">订购咨询</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const products = {
+      "basic-1": {
+        category: "基础款",
+        name: "向日葵展示盒",
+        desc: "明亮温暖的向日葵主题，适合桌面陈列、礼盒赠品与品牌活动纪念。",
+        images: [
+          "assets/heyi-products/basic-1-box.jpg",
+          "assets/heyi-products/basic-1-scene.jpg",
+          "assets/heyi-products/basic-1-detail.jpg"
+        ]
+      },
+      "basic-2": {
+        category: "基础款",
+        name: "郁金香展示盒",
+        desc: "柔和花束与透明展示盒组合，适合礼赠、家居陈列和企业伴手礼。",
+        images: [
+          "assets/heyi-products/basic-2-box.jpg",
+          "assets/heyi-products/basic-2-scene.jpg",
+          "assets/heyi-products/basic-2-detail.jpg",
+          "assets/heyi-products/basic-2-brooch.jpg"
+        ]
+      },
+      "basic-3": {
+        category: "基础款",
+        name: "雏菊展示盒",
+        desc: "清爽轻盈的雏菊造型，画面干净，适合长期陈列和常规礼赠。",
+        images: [
+          "assets/heyi-products/basic-3-box.jpg",
+          "assets/heyi-products/basic-3-brooch.jpg",
+          "assets/heyi-products/basic-6-brooch.jpg"
+        ]
+      },
+      "basic-4": {
+        category: "基础款",
+        name: "红花展示盒",
+        desc: "色彩醒目的红花款式，适合节庆陈列、礼盒组合和视觉主推款。",
+        images: [
+          "assets/heyi-products/basic-4-box.jpg",
+          "assets/heyi-products/basic-4-brooch.jpg",
+          "assets/heyi-products/basic-flower-cloud-full.jpg"
+        ]
+      },
+      "basic-5": {
+        category: "基础款",
+        name: "白色铃兰展示盒",
+        desc: "白绿配色清雅，适合婚礼伴手礼、桌面陈列和温柔系礼赠。",
+        images: [
+          "assets/heyi-products/basic-5-box.jpg",
+          "assets/heyi-products/basic-5-brooch.jpg"
+        ]
+      },
+      "seasonal-lantern": {
+        category: "季节限定款",
+        name: "元宵灯会展示盒",
+        desc: "灯彩意象与花艺组合，适合节庆橱窗、企业福利和城市文化礼品。",
+        images: [
+          "assets/heyi-products/product-seasonal-lantern.jpg",
+          "assets/heyi-products/seasonal-lantern-brooch.jpg",
+          "assets/heyi-products/seasonal-display-full.jpg"
+        ]
+      },
+      "seasonal-qixi": {
+        category: "季节限定款",
+        name: "七夕花枝礼盒",
+        desc: "以花枝与柔和色彩表达浪漫心意，适合节日礼赠和门店陈列。",
+        images: [
+          "assets/heyi-products/seasonal-qixi-box.jpg",
+          "assets/heyi-products/seasonal-qixi-branch.jpg",
+          "assets/heyi-products/seasonal-festival-full.jpg"
+        ]
+      },
+      "seasonal-dragon": {
+        category: "季节限定款",
+        name: "端午艾草展示盒",
+        desc: "以清新的绿色系表达节令祝福，可作为桌面摆件、礼盒和活动陈列。",
+        images: [
+          "assets/heyi-products/product-seasonal-dragon.jpg",
+          "assets/heyi-products/seasonal-dragon-brooch-full.jpg",
+          "assets/heyi-products/seasonal-collection-full.jpg"
+        ]
+      },
+      "seasonal-moon": {
+        category: "季节限定款",
+        name: "中秋团圆展示盒",
+        desc: "月色、灯火与团圆意象结合，适合中秋礼赠和品牌节日套装。",
+        images: [
+          "assets/heyi-products/product-seasonal-moon.jpg",
+          "assets/heyi-products/seasonal-moon-brooch-full.jpg",
+          "assets/heyi-products/seasonal-display-full.jpg"
+        ]
+      },
+      "custom-festival": {
+        category: "定制款",
+        name: "节日限定组合",
+        desc: "可根据活动主题组合胸针、花束、展示盒等产品，形成完整礼赠方案。",
+        images: [
+          "assets/heyi-products/seasonal-festival-full.jpg",
+          "assets/heyi-products/seasonal-collection-full.jpg",
+          "assets/heyi-products/seasonal-display-full.jpg"
+        ]
+      },
+      "custom-display": {
+        category: "定制款",
+        name: "花团陈列组合",
+        desc: "适合展台、橱窗、空间装饰和品牌活动，画面饱满且具视觉记忆点。",
+        images: [
+          "assets/heyi-products/basic-flower-cloud-full.jpg",
+          "assets/heyi-products/basic-family-full.jpg",
+          "assets/heyi-products/basic-1-detail.jpg",
+          "assets/heyi-products/basic-2-detail.jpg"
+        ]
+      },
+      "custom-gift": {
+        category: "定制款",
+        name: "企事业礼赠套装",
+        desc: "可根据预算与用途定制包装、主题色和产品组合，适合批量采购。",
+        images: [
+          "assets/heyi-products/basic-family-full.jpg",
+          "assets/heyi-products/basic-1-box.jpg",
+          "assets/heyi-products/basic-3-box.jpg",
+          "assets/heyi-products/basic-5-box.jpg"
+        ]
+      }
+    };
+
+    const productButtons = document.querySelectorAll(".product-open");
+    const productModal = document.querySelector("#product-modal");
+    const modalImage = document.querySelector("#modal-image");
+    const modalKicker = document.querySelector("#modal-kicker");
+    const modalTitle = document.querySelector("#modal-title");
+    const modalDesc = document.querySelector("#modal-desc");
+    const modalThumbs = document.querySelector("#modal-thumbs");
+    const modalOrder = document.querySelector("#modal-order");
+    const orderMessage = document.querySelector("#order-message");
+    let activeProduct = null;
+    let activeImageIndex = 0;
+
+    function setOrderMessage(product) {
+      if (!product || !orderMessage) return;
+      orderMessage.value = `我想咨询订购：${product.category} · ${product.name}。请联系我确认价格、数量和交付周期。`;
+    }
+
+    function renderModalImage() {
+      if (!activeProduct) return;
+      const image = activeProduct.images[activeImageIndex];
+      modalImage.src = image;
+      modalImage.alt = activeProduct.name;
+      modalThumbs.querySelectorAll(".modal-thumb").forEach((thumb, index) => {
+        thumb.classList.toggle("is-active", index === activeImageIndex);
+      });
+    }
+
+    function openProduct(productId) {
+      const product = products[productId];
+      if (!product) return;
+      activeProduct = product;
+      activeImageIndex = 0;
+      modalKicker.textContent = product.category;
+      modalTitle.textContent = product.name;
+      modalDesc.textContent = product.desc;
+      modalThumbs.innerHTML = product.images.map((src, index) => (
+        `<button class="modal-thumb" type="button" data-index="${index}" aria-label="查看第 ${index + 1} 张图片"><img src="${src}" alt=""></button>`
+      )).join("");
+      renderModalImage();
+      productModal.classList.add("is-open");
+      productModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      setOrderMessage(product);
+    }
+
+    function closeProduct() {
+      productModal.classList.remove("is-open");
+      productModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    function shiftImage(step) {
+      if (!activeProduct) return;
+      activeImageIndex = (activeImageIndex + step + activeProduct.images.length) % activeProduct.images.length;
+      renderModalImage();
+    }
+
+    productButtons.forEach((button) => {
+      button.addEventListener("click", () => openProduct(button.dataset.product));
+    });
+
+    document.querySelector(".modal-close").addEventListener("click", closeProduct);
+    document.querySelector(".modal-prev").addEventListener("click", () => shiftImage(-1));
+    document.querySelector(".modal-next").addEventListener("click", () => shiftImage(1));
+
+    modalThumbs.addEventListener("click", (event) => {
+      const thumb = event.target.closest(".modal-thumb");
+      if (!thumb) return;
+      activeImageIndex = Number(thumb.dataset.index || 0);
+      renderModalImage();
+    });
+
+    productModal.addEventListener("click", (event) => {
+      if (event.target === productModal) closeProduct();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!productModal.classList.contains("is-open")) return;
+      if (event.key === "Escape") closeProduct();
+      if (event.key === "ArrowLeft") shiftImage(-1);
+      if (event.key === "ArrowRight") shiftImage(1);
+    });
+
+    modalOrder.addEventListener("click", () => {
+      setOrderMessage(activeProduct);
+      closeProduct();
+      window.setTimeout(() => orderMessage && orderMessage.focus(), 420);
+    });
+  </script>
+</body>
+</html>
